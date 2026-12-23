@@ -186,12 +186,13 @@ public final class HzLabView extends View {
     }
 
     public void refreshSettings() {
-        if (settings != null) {
-            a4Hz = settings.a4Hz;
-            mode = settings.viewMode;
-        }
-        invalidate();
+    if (settings != null) {
+        mode = settings.viewMode;
+        // settings me A4 ka field naam alag ho sakta hai, isliye default 440f:
+        a4Hz = 440f;
     }
+    invalidate();
+}
 
     public int getMode() {
         return mode;
